@@ -1,0 +1,64 @@
+game-collab 사용 조건
+
+Copyright (c) 2026 KGB_henry
+연락처: henry1476731@gmail.com
+https://github.com/henry1476731
+
+이 스킬(문서, 양식, 스크립트 전부)은 아래 조건으로 누구나 무료로 쓸 수 있습니다.
+
+1. 사용: 개인, 단체, 회사 누구나 쓸 수 있습니다. 돈을 버는 게임이나
+   프로젝트를 만드는 데 쓰는 것도 됩니다.
+
+2. 수정: 자유롭게 고쳐 쓸 수 있습니다.
+
+3. 재배포: 원본이나 고친 것을 다른 사람에게 무료로 나눠 줄 수 있습니다.
+   이때 이 조건문과 위의 저작권 표시를 그대로 함께 두어야 하고,
+   고친 것이라면 고쳤다는 사실을 밝혀야 하며, 이 조건을 그대로 적용해야 합니다.
+
+4. 판매 금지: 원본이든 고친 것이든, 이 스킬 자체 또는 이 스킬이 주된
+   내용인 것을 돈을 받고 팔거나 유료 상품에 넣어 제공할 수 없습니다.
+
+5. 표시: 저작권 표시를 지우거나, 자신이 만든 것처럼 내놓을 수 없습니다.
+
+6. 보증 없음: 이 스킬은 있는 그대로 제공됩니다. 쓰다가 생긴 손해에 대해
+   만든 사람은 책임지지 않습니다.
+
+위 범위를 넘어서 쓰려면 만든 사람의 허락을 받아야 합니다.
+
+한국어 본문과 아래 영어 번역의 뜻이 다르면 한국어 본문을 따릅니다.
+
+----------------------------------------------------------------------
+
+game-collab License (English translation)
+
+Copyright (c) 2026 KGB_henry
+Contact: henry1476731@gmail.com
+https://github.com/henry1476731
+
+This skill (all of its documents, templates and scripts) is free for anyone
+to use under the following terms.
+
+1. Use. Any individual, group or company may use it, including for making
+   games or other projects that earn money.
+
+2. Modification. You may modify it freely.
+
+3. Redistribution. You may give the original or a modified version to others
+   free of charge. When you do, you must keep this license text and the
+   copyright notice above with it, state that it was modified if it was, and
+   apply these same terms to it.
+
+4. No selling. You may not sell the original or a modified version, and you
+   may not include this skill, or anything of which this skill is the main
+   content, in a paid product or offer it for a fee.
+
+5. Attribution. You may not remove the copyright notice or present this
+   skill as your own work.
+
+6. No warranty. This skill is provided as is. The author is not liable for
+   any damage arising from its use.
+
+Any use beyond these terms requires the author's permission.
+
+If the Korean text and this English translation differ in meaning, the
+Korean text governs.
