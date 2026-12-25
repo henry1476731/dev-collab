@@ -67,7 +67,7 @@ def main():
 
     # 내 작업 폴더
     branch = git(repo, "rev-parse", "--abbrev-ref", "HEAD").strip()
-    dirty = [line for line in git(repo, "status", "--porcelain").splitlines() if line.strip()]
+    dirty = [line for line in git(repo, "status", "--porcelain", "--untracked-files=all").splitlines() if line.strip()]
     print("## 내 작업 폴더")
     print("- 지금 브랜치: %s" % branch)
     print("- 저장하지 않은 변경: %s" % ("%d개 파일" % len(dirty) if dirty else "없음"))
@@ -104,12 +104,15 @@ def main():
     # 합쳐지지 않은 브랜치
     refs = git(repo, "for-each-ref", "--format=%(refname:short)", "refs/remotes/%s" % args.remote).split()
     unmerged = []
+    done = []
     for ref in refs:
         if ref == main_ref or ref.endswith("/HEAD") or ref == args.remote:
             continue
         code, _, _ = git_run(repo, "merge-base", "--is-ancestor", ref, main_ref)
         if code != 0:
             unmerged.append(ref)
+        elif args.me and ref.startswith("%s/%s/" % (args.remote, args.me)):
+            done.append(ref)
     print("## main에 합쳐지지 않은 원격 브랜치 (%d개)" % len(unmerged))
     if not unmerged:
         print("없음")
@@ -129,7 +132,19 @@ def main():
                 continue
             print()
             print(record_summary(text, path).replace("### ", "#### ", 1))
+        _, other, _ = git_run(repo, "diff", "--name-only", "-z", "%s...%s" % (main_ref, ref), "--", "collab/")
+        extra = [p for p in other.split("\0") if p and not p.startswith("collab/records/")]
+        if extra:
+            print()
+            print("- 이 브랜치가 바꾼 설정·기획 의도·미룬 일 파일 (main에 올라가기 전에는 아래 목록에 나오지 않음):")
+            for path in extra:
+                print("  - %s" % path)
     print()
+
+    if args.me:
+        print("## main에 다 올라간 내 브랜치 (%d개, 지워도 잃는 것이 없음)" % len(done))
+        print("\n".join("- %s" % ref for ref in done) if done else "없음")
+        print()
 
     # 미룬 일
     todos = list_md(repo, main_ref, "collab/todo")

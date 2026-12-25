@@ -10,6 +10,7 @@
 """
 import argparse
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -29,7 +30,7 @@ def changes_of(text):
 
 def entry(text, level):
     version = field(text, "버전")
-    if version.startswith("("):
+    if version.startswith("(") or version == "미정":
         version = ""
     head = " · ".join(part for part in (version, field(text, "날짜"), title(text)) if part)
     lines = ["%s %s" % ("#" * level, head)]
@@ -38,6 +39,14 @@ def entry(text, level):
         lines += ["", "작업자: %s" % worker]
     lines += ["", changes_of(text) or "(적힌 내용 없음)"]
     return "\n".join(lines)
+
+
+def order(item):
+    """날짜, 그날의 버전 순번, 파일 이름 순으로 줄 세운다."""
+    path, text = item
+    match = re.match(r"(\d{4})\.(\d{2})\.(\d{2})-(\d+)$", field(text, "버전"))
+    version = tuple(int(part) for part in match.groups()) if match else ()
+    return (field(text, "날짜"), version, path)
 
 
 def main():
@@ -59,7 +68,7 @@ def main():
             fail("%s 를 찾을 수 없습니다." % args.ref)
         paths = list_md(args.repo, args.ref, "collab/records")
         texts = [(path, show(args.repo, args.ref, path)) for path in paths]
-        texts.sort(key=lambda item: (field(item[1], "날짜"), item[0]), reverse=True)
+        texts.sort(key=order, reverse=True)
         parts = ["# 전체 릴리즈 노트", "", "%s 기준, 기록 %d건. 최근 것이 위에 있습니다." % (args.ref, len(texts))]
         for _, text in texts:
             parts += ["", entry(text, 2)]
