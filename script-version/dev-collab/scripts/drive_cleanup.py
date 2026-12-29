@@ -1,4 +1,4 @@
-"""Drive의 확인용 빌드 가운데 정리 대상을 찾아 목록으로 보여 준다.
+"""Drive에 올린 확인용 결과물(빌드) 가운데 정리 대상을 찾아 목록으로 보여 준다.
 
 이 스크립트는 아무것도 지우지 않는다. 지우는 것은 사용자가 목록을 보고 승인한 뒤에 따로 한다.
 
@@ -17,6 +17,7 @@ from collab_common import fail, setup_output
 
 VERSION = re.compile(r"^v(\d{4})\.(\d{2})\.(\d{2})-(\d+)")
 DATED = re.compile(r"^(\d{4})-(\d{2})-(\d{2})")
+FOLDER_NAMES = ("02_확인용결과물", "02_확인용빌드")
 
 
 def size_of(path):
@@ -47,11 +48,17 @@ def main():
     parser.add_argument("--days", type=int, default=14, help="브랜치 빌드를 며칠 뒤 정리 대상으로 볼지")
     args = parser.parse_args()
 
-    folder = os.path.join(args.drive, "02_확인용빌드")
     if not os.path.isdir(args.drive):
         fail("Drive 폴더가 이 컴퓨터에 연결되어 있지 않습니다: %s" % args.drive)
-    if not os.path.isdir(folder):
-        fail("확인용 빌드 폴더가 없습니다: %s" % folder)
+    # 예전 이름(02_확인용빌드)을 쓰는 프로젝트도 그대로 읽는다.
+    folders = [os.path.join(args.drive, name) for name in FOLDER_NAMES]
+    folders = [path for path in folders if os.path.isdir(path)]
+    if not folders:
+        fail("확인용 결과물 폴더가 없습니다: %s" % os.path.join(args.drive, FOLDER_NAMES[0]))
+    if len(folders) > 1:
+        print("> 주의: 새 이름과 예전 이름의 폴더가 둘 다 있습니다. %s 만 봤습니다." % folders[0])
+        print()
+    folder = folders[0]
 
     today = datetime.date.today()
     released, others = [], []

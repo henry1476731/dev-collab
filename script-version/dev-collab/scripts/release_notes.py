@@ -19,12 +19,13 @@ from collab_common import (
     GitError, fail, field, list_md, ref_exists, section, setup_output, show, title,
 )
 
-TEMPLATE_HINT = "플레이하는 사람이 알아볼 말로"
+# 양식의 안내 줄. 예전 양식(game-collab)으로 쓴 기록도 읽는다.
+TEMPLATE_HINTS = ("쓰는 사람이 알아볼 말로", "플레이하는 사람이 알아볼 말로")
 
 
 def changes_of(text):
     body = section(text, "바뀐 것")
-    lines = [line for line in body.splitlines() if not line.strip().startswith(TEMPLATE_HINT)]
+    lines = [line for line in body.splitlines() if not line.strip().startswith(TEMPLATE_HINTS)]
     return "\n".join(lines).strip()
 
 

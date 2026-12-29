@@ -1,4 +1,4 @@
-game-collab 사용 조건
+dev-collab 사용 조건
 
 Copyright (c) 2026 KGB_henry
 연락처: henry1476731@gmail.com
@@ -29,7 +29,7 @@ https://github.com/henry1476731
 
 ----------------------------------------------------------------------
 
-game-collab License (English translation)
+dev-collab License (English translation)
 
 Copyright (c) 2026 KGB_henry
 Contact: henry1476731@gmail.com

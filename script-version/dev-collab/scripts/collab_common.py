@@ -1,4 +1,4 @@
-"""game-collab 스크립트가 함께 쓰는 도우미. 표준 라이브러리만 쓴다."""
+"""dev-collab 스크립트가 함께 쓰는 도우미. 표준 라이브러리만 쓴다."""
 import re
 import subprocess
 import sys
